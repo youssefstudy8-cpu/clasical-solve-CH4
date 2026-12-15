@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الفصل الرابع: المعايرات التكوينية (Complexometric Titrations)</title>
+  <!-- استدعاء خط Cairo و Inter لدعم العربية والرموز العلمية الإنجليزية بأعلى وضوح -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- استدعاء Tailwind CSS للتصميم العصري المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            math: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* تنسيق المعادلات والرموز الكيميائية من اليسار لليمين بدقة */
+    .chem-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .chem-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+    }
+
+    /* حركة ناعمة لفتح وإغلاق الإجابات */
+    .answer-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .answer-panel.open {
+      grid-template-rows: 1fr;
+    }
+
+    .answer-inner {
+      overflow: hidden;
+    }
+
+    /* تحسين شكل الأسس والرموز السفلية */
+    sub, sup {
+      font-size: 74%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- الشريط العلوي (Header) -->
+  <header class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg border-b border-blue-800/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold mb-2">
+            <span>الكيمياء التحليلية الحجمية • Volumetric Chemical Analysis</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            الفصل الرابع: التفاعلات والمعايرات التكوينية
+          </h1>
+          <p class="text-blue-200/90 text-sm sm:text-base mt-1 chem-ltr text-right">
+            Chapter 4: Complexometric Reactions and Titrations (Practice Problem Set)
+          </p>
+        </div>
+
+        <!-- أزرار التحكم العامة -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            id="toggleAllBtn"
+            onclick="toggleAllAnswers()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-blue-950/50 transition cursor-pointer"
+          >
+            <svg id="toggleAllIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span id="toggleAllText">إظهار جميع الإجابات</span>
+          </button>
+
+          <button
+            onclick="downloadStandaloneHTML()"
+            title="حفظ الملف كصفحة HTML تعمل بدون إنترنت"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>حفظ الملف HTML</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- قسم القوانين الأساسية (Key Formulas Reference) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+      <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">
+            ƒ(x)
+          </span>
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">القوانين الأساسية والمبادئ الحاكمة</h2>
+            <p class="text-xs text-slate-500">Key Formulas & Governing Relationships</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200/70">
+          مرجع سريع
+        </span>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- قانون 1 -->
+        <div class="p-4 rounded-xl bg-gradient-to-br from-slate-50 to-blue-50/40 border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-blue-700 uppercase tracking-wide">01. Solution Titer (mg/mL)</span>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              كتلة المادة المراد تقديرها (mg) التي تتفاعل تماماً مع <span class="chem-inline">1.00 mL</span> من المحلول القياسي:
+            </p>
+          </div>
+          <div class="mt-3 p-2.5 rounded-lg bg-white border border-slate-200 text-center chem-ltr text-xs sm:text-sm font-semibold text-slate-800 shadow-2xs">
+            Titer = mmol<sub>analyte per mL</sub> × FW<sub>analyte</sub>
+          </div>
+        </div>
+
+        <!-- قانون 2 -->
+        <div class="p-4 rounded-xl bg-gradient-to-br from-slate-50 to-emerald-50/40 border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-700 uppercase tracking-wide">02. EDTA Stoichiometry</span>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              يتفاعل الـ <span class="chem-inline">EDTA</span> دائماً بنسبة مولية <span class="chem-inline">1 : 1</span> مع أيون الفلز بغض النظر عن شحنة الفلز:
+            </p>
+          </div>
+          <div class="mt-3 p-2.5 rounded-lg bg-white border border-slate-200 text-center chem-ltr text-xs sm:text-sm font-semibold text-slate-800 shadow-2xs">
+            M<sup>n+</sup> + Y<sup>4−</sup> ⇌ MY<sup>(n−4)+</sup> &nbsp;(1 : 1)
+          </div>
+        </div>
+
+        <!-- قانون 3 -->
+        <div class="p-4 rounded-xl bg-gradient-to-br from-slate-50 to-indigo-50/40 border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-indigo-700 uppercase tracking-wide">03. Conditional Constant (K<sub>f</sub>′)</span>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              ثابت التكوين الشرطي عند قيمة <span class="chem-inline">pH</span> محددة يربط بين <span class="chem-inline">α<sub>4</sub></span> وثابت التكوين <span class="chem-inline">K<sub>f</sub></span>:
+            </p>
+          </div>
+          <div class="mt-3 p-2.5 rounded-lg bg-white border border-slate-200 text-center chem-ltr text-xs sm:text-sm font-semibold text-slate-800 shadow-2xs">
+            K<sub>f</sub>′ = α<sub>4</sub> · K<sub>f</sub> = [MY<sup>(n−4)+</sup>] / ([M<sup>n+</sup>] · C<sub>EDTA</sub>)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- القسم الأول: Solution Titer & EDTA Standardization -->
+    <div class="flex items-center gap-3 pt-2">
+      <span class="px-3 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold chem-ltr">PART 01</span>
+      <h2 class="text-xl font-extrabold text-slate-800">حسابات الـ Titer ومعايرة الـ EDTA</h2>
+      <div class="h-px bg-slate-200 flex-1"></div>
+    </div>
+
+    <!-- المسألة الأولى: PROBLEM 01 -->
+    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition hover:border-blue-300/80">
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold chem-ltr">PROBLEM 01</span>
+            <span class="text-sm font-bold text-slate-700">EDTA Titer Calculation</span>
+          </div>
+          <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">مطلوب واحد (1)</span>
+        </div>
+
+        <!-- نص السؤال بالإنجليزية كما ورد في الملف -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 chem-ltr text-left text-slate-800 text-base leading-relaxed font-medium">
+          Calculate the titer of a <strong>0.100 M</strong> EDTA solution in terms of <strong>mg CaCO<sub>3</sub></strong> (FW = 100.0) per mL EDTA.
+        </div>
+
+        <!-- زر إظهار إجابة المطلوب -->
+        <div class="mt-4">
+          <button
+            type="button"
+            data-target="ans-p1-1"
+            onclick="toggleAnswer('ans-p1-1', this)"
+            class="reveal-btn w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-sm transition cursor-pointer"
+          >
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="btn-label">إظهار إجابة: Titer (mg CaCO<sub>3</sub> / mL EDTA)</span>
+            </span>
+            <svg class="chevron-icon w-4 h-4 text-blue-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <!-- صندوق الإجابة والشرح -->
+          <div id="ans-p1-1" class="answer-panel">
+            <div class="answer-inner">
+              <div class="mt-3 p-4 sm:p-5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-4">
+                <!-- النتيجة النهائية -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-200/80">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-600 text-white">
+                    الإجابة النهائية (Final Answer)
+                  </span>
+                  <div class="chem-ltr text-lg font-extrabold text-emerald-900 bg-white px-3.5 py-1.5 rounded-lg border border-emerald-300 shadow-2xs">
+                    Titer = 10.0 mg CaCO<sub>3</sub> / mL EDTA
+                  </div>
+                </div>
+
+                <!-- خطوات الحل التفصيلية -->
+                <div class="space-y-2.5 text-sm text-slate-800 leading-relaxed">
+                  <h4 class="font-bold text-emerald-900">خطوات الحل بالتفصيل:</h4>
+                  <ol class="list-decimal list-inside space-y-2 pr-1">
+                    <li>
+                      <strong>فهم المطلوب:</strong> الـ <span class="chem-inline">Titer</span> هو عدد الملليجرامات من المادة المراد تقديرها (<span class="chem-inline">CaCO<sub>3</sub></span>) التي تتفاعل تماماً مع <span class="chem-inline">1.00 mL</span> من المحلول القياسي (<span class="chem-inline">EDTA</span>).
+                    </li>
+                    <li>
+                      <strong>حساب عدد ملليمولات <span class="chem-inline">EDTA</span> في <span class="chem-inline">1.00 mL</span>:</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        mmol EDTA = M × V(mL) = 0.100 M × 1.00 mL = <strong>0.100 mmol</strong>
+                      </div>
+                    </li>
+                    <li>
+                      <strong>تطبيق النسبة المولية (Stoichiometry):</strong> تفاعل <span class="chem-inline">EDTA</span> مع أيون الكالسيوم (<span class="chem-inline">Ca<sup>2+</sup></span>) يكون دائماً بنسبة <span class="chem-inline">1 : 1</span>، إذن:
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        mmol CaCO<sub>3</sub> = mmol EDTA = <strong>0.100 mmol</strong>
+                      </div>
+                    </li>
+                    <li>
+                      <strong>تحويل الملليمولات إلى ملليجرامات (Titer):</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        Titer = mmol CaCO<sub>3</sub> × FW(CaCO<sub>3</sub>) = 0.100 mmol × 100.0 mg/mmol = <strong>10.0 mg CaCO<sub>3</sub>/mL EDTA</strong>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- المسألة الثانية: PROBLEM 02 -->
+    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition hover:border-blue-300/80">
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold chem-ltr">PROBLEM 02</span>
+            <span class="text-sm font-bold text-slate-700">Stoichiometric Titer Calculation</span>
+          </div>
+          <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">مطلوب واحد (1)</span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 chem-ltr text-left text-slate-800 text-base leading-relaxed font-medium space-y-2">
+          <p>
+            What is the titer of a <strong>5.442 g/L</strong> K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (FW = 294.2 mg/mmol) in terms of <strong>mg Fe<sub>2</sub>O<sub>3</sub></strong> (FW = 159.7 mg/mmol)? The equation is:
+          </p>
+          <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-center font-semibold text-blue-950 text-sm sm:text-base">
+            6Fe<sup>2+</sup> + Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14H<sup>+</sup> → 6Fe<sup>3+</sup> + 2Cr<sup>3+</sup> + 7H<sub>2</sub>O
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button
+            type="button"
+            data-target="ans-p2-1"
+            onclick="toggleAnswer('ans-p2-1', this)"
+            class="reveal-btn w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-sm transition cursor-pointer"
+          >
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="btn-label">إظهار إجابة: Titer (mg Fe<sub>2</sub>O<sub>3</sub> / mL K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>)</span>
+            </span>
+            <svg class="chevron-icon w-4 h-4 text-blue-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="ans-p2-1" class="answer-panel">
+            <div class="answer-inner">
+              <div class="mt-3 p-4 sm:p-5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-200/80">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-600 text-white">
+                    الإجابة النهائية (Final Answer)
+                  </span>
+                  <div class="chem-ltr text-lg font-extrabold text-emerald-900 bg-white px-3.5 py-1.5 rounded-lg border border-emerald-300 shadow-2xs">
+                    Titer = 8.862 mg Fe<sub>2</sub>O<sub>3</sub> / mL K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-sm text-slate-800 leading-relaxed">
+                  <h4 class="font-bold text-emerald-900">خطوات الحل بالتفصيل:</h4>
+                  <ol class="list-decimal list-inside space-y-2.5 pr-1">
+                    <li>
+                      <strong>حساب مولارية محلول <span class="chem-inline">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></span>:</strong> بما أن <span class="chem-inline">5.442 g/L = 5.442 mg/mL</span>:
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        M(K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>) = (5.442 mg/mL) / (294.2 mg/mmol) = <strong>0.018498 M</strong> (mmol/mL)
+                      </div>
+                    </li>
+                    <li>
+                      <strong>حساب عدد ملليمولات <span class="chem-inline">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></span> في <span class="chem-inline">1.00 mL</span>:</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        mmol K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> = 0.018498 mmol/mL × 1.00 mL = <strong>0.018498 mmol</strong>
+                      </div>
+                    </li>
+                    <li>
+                      <strong>إيجاد النسبة المولية (Stoichiometric Ratio) بين <span class="chem-inline">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></span> و <span class="chem-inline">Fe<sub>2</sub>O<sub>3</sub></span>:</strong>
+                      <ul class="list-disc list-inside pr-4 mt-1 space-y-1 text-slate-700">
+                        <li>من المعادلة الموزونة: كل <span class="chem-inline">1 mol Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup></span> يتفاعل مع <span class="chem-inline">6 mol Fe<sup>2+</sup></span>.</li>
+                        <li>كل جزيء واحد من <span class="chem-inline">Fe<sub>2</sub>O<sub>3</sub></span> يحتوي على ذرتي حديد (<span class="chem-inline">2 Fe</span>)، أي أن <span class="chem-inline">1 mol Fe<sub>2</sub>O<sub>3</sub></span> يكافئ <span class="chem-inline">2 mol Fe<sup>2+</sup></span>، وبالتالي <span class="chem-inline">6 mol Fe<sup>2+</sup></span> تكافئ <span class="chem-inline">3 mol Fe<sub>2</sub>O<sub>3</sub></span>.</li>
+                        <li>إذن النسبة الكلية: <span class="chem-inline">1 mmol K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> ≡ 3 mmol Fe<sub>2</sub>O<sub>3</sub></span>.</li>
+                      </ul>
+                      <div class="mt-1.5 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        mmol Fe<sub>2</sub>O<sub>3</sub> = 3 × 0.018498 mmol = <strong>0.055493 mmol</strong>
+                      </div>
+                    </li>
+                    <li>
+                      <strong>حساب الـ <span class="chem-inline">Titer</span> بالملليجرام:</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        Titer = 0.055493 mmol × 159.7 mg/mmol = <strong>8.862 mg Fe<sub>2</sub>O<sub>3</sub> / mL</strong>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- المسألة الثالثة: PROBLEM 03 -->
+    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition hover:border-blue-300/80">
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold chem-ltr">PROBLEM 03</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold chem-ltr">LECTURE EXAMPLE</span>
+            <span class="text-sm font-bold text-slate-700">EDTA Standardization</span>
+          </div>
+          <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">مطلوب واحد (1)</span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 chem-ltr text-left text-slate-800 text-base leading-relaxed font-medium">
+          An EDTA solution is standardized against high purity CaCO<sub>3</sub> by dissolving <strong>0.3982 g</strong> of CaCO<sub>3</sub> in HCl and adjusting the pH to 10. The solution is then titrated with EDTA requiring <strong>38.26 mL</strong>. Find the <strong>molarity of EDTA</strong>. (FW CaCO<sub>3</sub> = 100.09 mg/mmol)
+        </div>
+
+        <div class="mt-4">
+          <button
+            type="button"
+            data-target="ans-p3-1"
+            onclick="toggleAnswer('ans-p3-1', this)"
+            class="reveal-btn w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-3 px-4 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-sm transition cursor-pointer"
+          >
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="btn-label">إظهار إجابة: Molarity of EDTA</span>
+            </span>
+            <svg class="chevron-icon w-4 h-4 text-blue-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="ans-p3-1" class="answer-panel">
+            <div class="answer-inner">
+              <div class="mt-3 p-4 sm:p-5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-200/80">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-600 text-white">
+                    الإجابة النهائية (Final Answer)
+                  </span>
+                  <div class="chem-ltr text-lg font-extrabold text-emerald-900 bg-white px-3.5 py-1.5 rounded-lg border border-emerald-300 shadow-2xs">
+                    Molarity of EDTA = 0.1040 M
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-sm text-slate-800 leading-relaxed">
+                  <h4 class="font-bold text-emerald-900">خطوات الحل بالتفصيل:</h4>
+                  <ol class="list-decimal list-inside space-y-2 pr-1">
+                    <li>
+                      <strong>تحويل كتلة <span class="chem-inline">CaCO<sub>3</sub></span> القياسية من جرام إلى ملليجرام:</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        mass (mg) = 0.3982 g × 1000 = <strong>398.2 mg</strong>
+                      </div>
+                    </li>
+                    <li>
+                      <strong>حساب عدد ملليمولات <span class="chem-inline">CaCO<sub>3</sub></span> المتفاعلة:</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        mmol CaCO<sub>3</sub> = mass (mg) / FW (mg/mmol) = 398.2 mg / 100.09 mg/mmol = <strong>3.9784 mmol</strong>
+                      </div>
+                    </li>
+                    <li>
+                      <strong>تطبيق نسبة التفاعل مع <span class="chem-inline">EDTA</span> (نسبة <span class="chem-inline">1 : 1</span>):</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        mmol EDTA = mmol CaCO<sub>3</sub> = <strong>3.9784 mmol</strong>
+                      </div>
+                    </li>
+                    <li>
+                      <strong>حساب مولارية محلول <span class="chem-inline">EDTA</span>:</strong>
+                      <div class="mt-1 p-2.5 rounded-lg bg-white/90 border border-emerald-200/70 chem-ltr text-left text-xs sm:text-sm">
+                        M(EDTA) = mmol EDTA / V<sub>EDTA</sub> (mL) = 3.9784 mmol / 38.26 mL = 0.10398 M ≈ <strong>0.1040 M</strong>
+                      </div>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- القسم الثاني: Complexometric Titration Curves -->
+    <div class="flex items-center gap-3 pt-4">
+      <span class="px-3 py-1 rounded-lg bg-indigo-700 text-white text-xs font-bold chem-ltr">PART 02</span>
+      <h2 class="text-xl font-extrabold text-slate-800">منحنيات المعايرة التكوينية (EDTA Titration Curves)</h2>
+      <div class="h-px bg-slate-200 flex-1"></div>
+    </div>
+
+    <!-- المسألة الرابعة: PROBLEM 04 -->
+    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition hover:border-indigo-300/80">
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold chem-ltr">PROBLEM 04</span>
+            <span class="text-sm font-bold text-slate-700">EDTA Titration Curve (pCa)</span>
+          </div>
+          <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-md">
+            6 مطالب منفصلة (كل حجم بزر مستقل)
+          </span>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 chem-ltr text-left text-slate-800 text-base leading-relaxed font-medium">
+          Find <strong>pCa</strong> in a <strong>100 mL</strong> solution of <strong>0.10 M Ca<sup>2+</sup></strong> at <strong>pH 10</strong> after addition of <strong>0, 25, 50, 100, 150, and 200 mL</strong> of <strong>0.10 M EDTA</strong>. (α<sub>4</sub> at pH 10 is 0.35, K<sub>f</sub> = 5 × 10<sup>10</sup>)
+        </div>
+
+        <!-- ملخص المعطيات والثوابت التمهيدية للمسألة الرابعة -->
+        <div class="mt-4 p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <span class="font-bold text-indigo-950">معطيات أساسية ثابتة لكل خطوات المسألة:</span>
+          <div class="flex flex-wrap gap-2 chem-ltr">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-indigo-200 font-semibold text-slate-800">
+              Initial Ca<sup>2+</sup> = 100 mL × 0.10 M = 10.0 mmol
+            </span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-indigo-200 font-semibold text-indigo-900">
+              K<sub>f</sub>′ = α<sub>4</sub> × K<sub>f</sub> = 0.35 × (5 × 10<sup>10</sup>) = 1.75 × 10<sup>10</sup>
+            </span>
+          </div>
+        </div>
+
+        <!-- شبكة المطالب الستة للمسألة الرابعة (كل حجم له زر مستقل تماماً) -->
+        <div class="mt-5 space-y-3">
+
+          <!-- 1) إضافة 0 mL EDTA -->
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/40">
+            <button
+              type="button"
+              data-target="ans-p4-0"
+              onclick="toggleAnswer('ans-p4-0', this)"
+              class="reveal-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-sm shadow-2xs transition cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 text-right">
+                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                <span class="btn-label">إظهار إجابة: <span class="chem-inline">pCa</span> عند إضافة <span class="chem-inline">0 mL EDTA</span> (البداية)</span>
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-indigo-600 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="ans-p4-0" class="answer-panel">
+              <div class="answer-inner">
+                <div class="mt-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-emerald-200">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-emerald-600 text-white">الإجابة النهائية</span>
+                    <span class="chem-ltr text-base sm:text-lg font-extrabold text-emerald-900 bg-white px-3 py-1 rounded-lg border border-emerald-300">
+                      pCa = 1.00
+                    </span>
+                  </div>
+                  <div class="text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                    <p><strong>الشرح والخطوات:</strong></p>
+                    <ul class="list-disc list-inside space-y-1.5 pr-1">
+                      <li>قبل إضافة أي حجم من الـ <span class="chem-inline">EDTA</span> (<span class="chem-inline">0 mL</span>)، يعتمد تركيز أيونات الكالسيوم الحرة فقط على التركيز الابتدائي للمحلول.</li>
+                      <li>
+                        <div class="inline-block chem-ltr bg-white px-2.5 py-1 rounded border border-emerald-200/80 text-xs sm:text-sm">
+                          [Ca<sup>2+</sup>] = 0.10 M
+                        </div>
+                      </li>
+                      <li>
+                        <div class="inline-block chem-ltr bg-white px-2.5 py-1 rounded border border-emerald-200/80 text-xs sm:text-sm">
+                          pCa = −log[Ca<sup>2+</sup>] = −log(0.10) = <strong>1.00</strong>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2) إضافة 25 mL EDTA -->
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/40">
+            <button
+              type="button"
+              data-target="ans-p4-25"
+              onclick="toggleAnswer('ans-p4-25', this)"
+              class="reveal-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-sm shadow-2xs transition cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 text-right">
+                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                <span class="btn-label">إظهار إجابة: <span class="chem-inline">pCa</span> عند إضافة <span class="chem-inline">25 mL EDTA</span> (قبل نقطة التكافؤ)</span>
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-indigo-600 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="ans-p4-25" class="answer-panel">
+              <div class="answer-inner">
+                <div class="mt-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-emerald-200">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-emerald-600 text-white">الإجابة النهائية</span>
+                    <span class="chem-ltr text-base sm:text-lg font-extrabold text-emerald-900 bg-white px-3 py-1 rounded-lg border border-emerald-300">
+                      pCa = 1.22
+                    </span>
+                  </div>
+                  <div class="text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                    <p><strong>الشرح والخطوات:</strong></p>
+                    <ol class="list-decimal list-inside space-y-1.5 pr-1">
+                      <li>ملليمولات <span class="chem-inline">Ca<sup>2+</sup></span> الابتدائية = <span class="chem-inline">100 mL × 0.10 M = 10.0 mmol</span>.</li>
+                      <li>ملليمولات <span class="chem-inline">EDTA</span> المضافة = <span class="chem-inline">25 mL × 0.10 M = 2.5 mmol</span>.</li>
+                      <li>لأن التفاعل <span class="chem-inline">1 : 1</span>، يتبقى فائض من <span class="chem-inline">Ca<sup>2+</sup></span> غير متفاعل:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm">
+                          Remaining Ca<sup>2+</sup> = 10.0 − 2.5 = <strong>7.5 mmol</strong>
+                        </div>
+                      </li>
+                      <li>الحجم الكلي للمحلول = <span class="chem-inline">100 + 25 = 125 mL</span>، ومنه نحسب التركيز و <span class="chem-inline">pCa</span>:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm">
+                          [Ca<sup>2+</sup>] = 7.5 mmol / 125 mL = 0.060 M &nbsp;⇒&nbsp; pCa = −log(0.060) = <strong>1.22</strong>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3) إضافة 50 mL EDTA -->
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/40">
+            <button
+              type="button"
+              data-target="ans-p4-50"
+              onclick="toggleAnswer('ans-p4-50', this)"
+              class="reveal-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-sm shadow-2xs transition cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 text-right">
+                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                <span class="btn-label">إظهار إجابة: <span class="chem-inline">pCa</span> عند إضافة <span class="chem-inline">50 mL EDTA</span> (منتصف المعايرة)</span>
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-indigo-600 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="ans-p4-50" class="answer-panel">
+              <div class="answer-inner">
+                <div class="mt-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-emerald-200">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-emerald-600 text-white">الإجابة النهائية</span>
+                    <span class="chem-ltr text-base sm:text-lg font-extrabold text-emerald-900 bg-white px-3 py-1 rounded-lg border border-emerald-300">
+                      pCa = 1.48
+                    </span>
+                  </div>
+                  <div class="text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                    <p><strong>الشرح والخطوات:</strong></p>
+                    <ol class="list-decimal list-inside space-y-1.5 pr-1">
+                      <li>ملليمولات <span class="chem-inline">Ca<sup>2+</sup></span> الابتدائية = <span class="chem-inline">10.0 mmol</span>.</li>
+                      <li>ملليمولات <span class="chem-inline">EDTA</span> المضافة = <span class="chem-inline">50 mL × 0.10 M = 5.0 mmol</span>.</li>
+                      <li>المتبقي من <span class="chem-inline">Ca<sup>2+</sup></span> غير متفاعل = <span class="chem-inline">10.0 − 5.0 = 5.0 mmol</span>.</li>
+                      <li>الحجم الكلي = <span class="chem-inline">100 + 50 = 150 mL</span>:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm">
+                          [Ca<sup>2+</sup>] = 5.0 mmol / 150 mL = 0.0333 M &nbsp;⇒&nbsp; pCa = −log(0.0333) = <strong>1.48</strong>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4) إضافة 100 mL EDTA (نقطة التكافؤ) -->
+          <div class="border border-amber-200/90 rounded-xl p-3.5 bg-amber-50/30">
+            <button
+              type="button"
+              data-target="ans-p4-100"
+              onclick="toggleAnswer('ans-p4-100', this)"
+              class="reveal-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white hover:bg-amber-50 text-amber-950 border border-amber-300 font-bold text-sm shadow-2xs transition cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 text-right">
+                <span class="w-6 h-6 rounded-md bg-amber-100 text-amber-800 text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+                <span class="btn-label">إظهار إجابة: <span class="chem-inline">pCa</span> عند إضافة <span class="chem-inline">100 mL EDTA</span> (نقطة التكافؤ - Equivalence Point)</span>
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-amber-700 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="ans-p4-100" class="answer-panel">
+              <div class="answer-inner">
+                <div class="mt-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-emerald-200">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-emerald-600 text-white">الإجابة النهائية</span>
+                    <span class="chem-ltr text-base sm:text-lg font-extrabold text-emerald-900 bg-white px-3 py-1 rounded-lg border border-emerald-300">
+                      pCa = 5.77
+                    </span>
+                  </div>
+                  <div class="text-sm text-slate-800 space-y-2 leading-relaxed">
+                    <p><strong>الشرح والخطوات:</strong></p>
+                    <ol class="list-decimal list-inside space-y-2 pr-1">
+                      <li>
+                        <strong>تحديد نقطة التكافؤ:</strong> ملليمولات <span class="chem-inline">EDTA</span> المضافة = <span class="chem-inline">100 mL × 0.10 M = 10.0 mmol</span>، وهي تساوي تماماً ملليمولات <span class="chem-inline">Ca<sup>2+</sup></span> الابتدائية (<span class="chem-inline">10.0 mmol</span>).
+                      </li>
+                      <li>
+                        <strong>مصدر <span class="chem-inline">Ca<sup>2+</sup></span> عند التكافؤ:</strong> جميع الأيونات تحولت إلى المعقد <span class="chem-inline">[CaY<sup>2−</sup>]</span>، ويكون مصدر أيونات <span class="chem-inline">Ca<sup>2+</sup></span> الحرة الوحيد هو تفكك المعقد، بحيث <span class="chem-inline">[Ca<sup>2+</sup>] = C<sub>EDTA,uncomplexed</sub></span>.
+                      </li>
+                      <li>
+                        <strong>حساب تركيز المعقد المتكون <span class="chem-inline">[CaY<sup>2−</sup>]</span>:</strong> الحجم الكلي = <span class="chem-inline">100 + 100 = 200 mL</span>:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm">
+                          [CaY<sup>2−</sup>] = 10.0 mmol / 200 mL = <strong>0.050 M</strong>
+                        </div>
+                      </li>
+                      <li>
+                        <strong>التعويض في ثابت التكوين الشرطي (<span class="chem-inline">K<sub>f</sub>′ = 1.75 × 10<sup>10</sup></span>):</strong>
+                        <div class="mt-1 p-2.5 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm space-y-1">
+                          <div>K<sub>f</sub>′ = [CaY<sup>2−</sup>] / ([Ca<sup>2+</sup>] · C<sub>EDTA</sub>) = [CaY<sup>2−</sup>] / [Ca<sup>2+</sup>]<sup>2</sup></div>
+                          <div>1.75 × 10<sup>10</sup> = 0.050 / [Ca<sup>2+</sup>]<sup>2</sup></div>
+                          <div>[Ca<sup>2+</sup>]<sup>2</sup> = 0.050 / (1.75 × 10<sup>10</sup>) = 2.857 × 10<sup>−12</sup></div>
+                          <div>[Ca<sup>2+</sup>] = √(2.857 × 10<sup>−12</sup>) = <strong>1.69 × 10<sup>−6</sup> M</strong></div>
+                        </div>
+                      </li>
+                      <li>
+                        <strong>حساب <span class="chem-inline">pCa</span>:</strong>
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm">
+                          pCa = −log(1.69 × 10<sup>−6</sup>) = <strong>5.77</strong>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5) إضافة 150 mL EDTA -->
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/40">
+            <button
+              type="button"
+              data-target="ans-p4-150"
+              onclick="toggleAnswer('ans-p4-150', this)"
+              class="reveal-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-sm shadow-2xs transition cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 text-right">
+                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold flex items-center justify-center shrink-0">5</span>
+                <span class="btn-label">إظهار إجابة: <span class="chem-inline">pCa</span> عند إضافة <span class="chem-inline">150 mL EDTA</span> (بعد نقطة التكافؤ)</span>
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-indigo-600 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="ans-p4-150" class="answer-panel">
+              <div class="answer-inner">
+                <div class="mt-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-emerald-200">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-emerald-600 text-white">الإجابة النهائية</span>
+                    <span class="chem-ltr text-base sm:text-lg font-extrabold text-emerald-900 bg-white px-3 py-1 rounded-lg border border-emerald-300">
+                      pCa = 9.94
+                    </span>
+                  </div>
+                  <div class="text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                    <p><strong>الشرح والخطوات:</strong></p>
+                    <ol class="list-decimal list-inside space-y-1.5 pr-1">
+                      <li>بعد نقطة التكافؤ يوجد فائض من <span class="chem-inline">EDTA</span> غير المتفاعل:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm">
+                          Excess EDTA = (150 mL × 0.10 M) − 10.0 mmol = 15.0 − 10.0 = <strong>5.0 mmol</strong>
+                        </div>
+                      </li>
+                      <li>الحجم الكلي للمحلول = <span class="chem-inline">100 + 150 = 250 mL</span>.</li>
+                      <li>حساب تركيز كل من الفائض <span class="chem-inline">C<sub>EDTA</sub></span> والمعقد <span class="chem-inline">[CaY<sup>2−</sup>]</span>:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm space-y-1">
+                          <div>C<sub>EDTA</sub> = 5.0 mmol / 250 mL = <strong>0.020 M</strong></div>
+                          <div>[CaY<sup>2−</sup>] = 10.0 mmol / 250 mL = <strong>0.040 M</strong></div>
+                        </div>
+                      </li>
+                      <li>حساب <span class="chem-inline">[Ca<sup>2+</sup>]</span> و <span class="chem-inline">pCa</span> باستخدام <span class="chem-inline">K<sub>f</sub>′ = 1.75 × 10<sup>10</sup></span>:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm space-y-1">
+                          <div>[Ca<sup>2+</sup>] = [CaY<sup>2−</sup>] / (K<sub>f</sub>′ × C<sub>EDTA</sub>) = 0.040 / (1.75 × 10<sup>10</sup> × 0.020) = <strong>1.143 × 10<sup>−10</sup> M</strong></div>
+                          <div>pCa = −log(1.143 × 10<sup>−10</sup>) = <strong>9.94</strong></div>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6) إضافة 200 mL EDTA -->
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/40">
+            <button
+              type="button"
+              data-target="ans-p4-200"
+              onclick="toggleAnswer('ans-p4-200', this)"
+              class="reveal-btn w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-900 border border-indigo-200 font-bold text-sm shadow-2xs transition cursor-pointer"
+            >
+              <span class="flex items-center gap-2.5 text-right">
+                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-700 text-xs font-extrabold flex items-center justify-center shrink-0">6</span>
+                <span class="btn-label">إظهار إجابة: <span class="chem-inline">pCa</span> عند إضافة <span class="chem-inline">200 mL EDTA</span> (بعد نقطة التكافؤ)</span>
+              </span>
+              <svg class="chevron-icon w-4 h-4 text-indigo-600 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="ans-p4-200" class="answer-panel">
+              <div class="answer-inner">
+                <div class="mt-3 p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-emerald-200">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-emerald-600 text-white">الإجابة النهائية</span>
+                    <span class="chem-ltr text-base sm:text-lg font-extrabold text-emerald-900 bg-white px-3 py-1 rounded-lg border border-emerald-300">
+                      pCa = 10.24
+                    </span>
+                  </div>
+                  <div class="text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                    <p><strong>الشرح والخطوات:</strong></p>
+                    <ol class="list-decimal list-inside space-y-1.5 pr-1">
+                      <li>ملليمولات <span class="chem-inline">EDTA</span> الفائضة:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm">
+                          Excess EDTA = (200 mL × 0.10 M) − 10.0 mmol = 20.0 − 10.0 = <strong>10.0 mmol</strong>
+                        </div>
+                      </li>
+                      <li>الحجم الكلي للمحلول = <span class="chem-inline">100 + 200 = 300 mL</span>.</li>
+                      <li>حساب تركيز كل من الفائض <span class="chem-inline">C<sub>EDTA</sub></span> والمعقد <span class="chem-inline">[CaY<sup>2−</sup>]</span>:
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm space-y-1">
+                          <div>C<sub>EDTA</sub> = 10.0 mmol / 300 mL = <strong>0.0333 M</strong></div>
+                          <div>[CaY<sup>2−</sup>] = 10.0 mmol / 300 mL = <strong>0.0333 M</strong></div>
+                        </div>
+                      </li>
+                      <li>حساب <span class="chem-inline">[Ca<sup>2+</sup>]</span> و <span class="chem-inline">pCa</span> (لاحظ تساوي تركيز المعقد والفائض فيختصران معاً):
+                        <div class="mt-1 p-2 rounded bg-white border border-emerald-200/80 chem-ltr text-xs sm:text-sm space-y-1">
+                          <div>[Ca<sup>2+</sup>] = 0.0333 / (1.75 × 10<sup>10</sup> × 0.0333) = 1 / (1.75 × 10<sup>10</sup>) = <strong>5.714 × 10<sup>−11</sup> M</strong></div>
+                          <div>pCa = −log(5.714 × 10<sup>−11</sup>) = <strong>10.24</strong></div>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 border-t border-slate-200 mt-6">
+    <p>الكيمياء التحليلية الحجمية • الفصل الرابع: المعايرات التكوينية (Complexometric Reactions and Titrations)</p>
+  </footer>
+
+  <!-- رسالة إشعار أنيقة (بدلاً من alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    تم تجهيز وحفظ ملف HTML بنجاح!
+  </div>
+
+  <script>
+    /**
+     * دالة لإظهار أو إخفاء إجابة مطلوب محدد فقط عند الضغط على زره
+     * @param {string} panelId - معرف صندوق الإجابة المستهدف
+     * @param {HTMLElement} btn - الزر الذي تم الضغط عليه
+     */
+    function toggleAnswer(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+
+      const isOpen = panel.classList.toggle('open');
+      const labelEl = btn.querySelector('.btn-label');
+      const chevronEl = btn.querySelector('.chevron-icon');
+
+      if (labelEl) {
+        if (isOpen) {
+          labelEl.innerHTML = labelEl.innerHTML.replace('إظهار إجابة:', 'إخفاء إجابة:');
+        } else {
+          labelEl.innerHTML = labelEl.innerHTML.replace('إخفاء إجابة:', 'إظهار إجابة:');
+        }
+      }
+
+      if (chevronEl) {
+        chevronEl.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+
+      syncGlobalToggleState();
+    }
+
+    /**
+     * دالة لإظهار أو إخفاء جميع الإجابات دفعة واحدة
+     */
+    let allShown = false;
+    function toggleAllAnswers() {
+      allShown = !allShown;
+      const buttons = document.querySelectorAll('.reveal-btn');
+
+      buttons.forEach((btn) => {
+        const targetId = btn.getAttribute('data-target');
+        const panel = document.getElementById(targetId);
+        if (!panel) return;
+
+        const currentlyOpen = panel.classList.contains('open');
+        if (allShown && !currentlyOpen) {
+          toggleAnswer(targetId, btn);
+        } else if (!allShown && currentlyOpen) {
+          toggleAnswer(targetId, btn);
+        }
+      });
+
+      updateGlobalButtonUI();
+    }
+
+    /**
+     * تحديث نص وأيقونة زر التحكم العام بناءً على حالة الإجابات المفتوحة
+     */
+    function syncGlobalToggleState() {
+      const panels = document.querySelectorAll('.answer-panel');
+      const openCount = document.querySelectorAll('.answer-panel.open').length;
+      allShown = openCount === panels.length;
+      updateGlobalButtonUI();
+    }
+
+    function updateGlobalButtonUI() {
+      const textEl = document.getElementById('toggleAllText');
+      if (!textEl) return;
+      textEl.textContent = allShown ? 'إخفاء جميع الإجابات' : 'إظهار جميع الإجابات';
+    }
+
+    /**
+     * دالة لتنزيل الصفحة كملف HTML مستقل يعمل على أي جهاز بدون إنترنت
+     */
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Chapter4_Complexometric_Titrations_Solutions.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        const toast = document.getElementById('toast');
+        if (toast) {
+          toast.classList.remove('opacity-0');
+          setTimeout(() => toast.classList.add('opacity-0'), 2800);
+        }
+      } catch (err) {
+        console.error('Download failed:', err);
+      }
+    }
+  </script>
+</body>
+</html>
